@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Virtual Instrument — Play Piano, Guitar, Violin & Drum in Your Browser</title>
+  <meta name="description" content="A browser-based virtual musical instrument powered by Tone.js. Play piano, guitar, and violin sounds using your keyboard or mouse — no plugins required." />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ===== START OVERLAY (handles browser autoplay policy) ===== -->
+  <div class="start-overlay" id="start-overlay">
+    <button class="start-btn" id="start-btn">🎵 Click to Start Playing</button>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <h1>Virtual Instrument</h1>
+    <p>Play with your keyboard or click the keys</p>
+  </header>
+
+  <!-- ===== CONTROLS PANEL ===== -->
+  <section class="glass-panel" aria-label="Instrument controls">
+    <div class="controls">
+
+      <!-- Instrument Selector -->
+      <div class="control-group">
+        <label>Instrument</label>
+        <div class="instrument-buttons">
+          <button class="instrument-btn active" data-instrument="piano" id="btn-piano">🎹 Piano</button>
+          <button class="instrument-btn" data-instrument="guitar" id="btn-guitar">🎸 Guitar</button>
+          <button class="instrument-btn" data-instrument="violin" id="btn-violin">🎻 Violin</button>
+          <button class="instrument-btn" data-instrument="organ" id="btn-organ">🎙️ Organ</button>
+          <button class="instrument-btn" data-instrument="flute" id="btn-flute">🪈 Flute</button>
+          <button class="instrument-btn" data-instrument="synthlead" id="btn-synthlead">🎛️ Synth</button>
+          <button class="instrument-btn" data-instrument="bass" id="btn-bass">🎸 Bass</button>
+          <button class="instrument-btn" data-instrument="drum" id="btn-drum">🥁 Drum</button>
+        </div>
+      </div>
+
+      <!-- Volume -->
+      <div class="control-group">
+        <label for="volume-slider">Volume</label>
+        <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="90" />
+      </div>
+
+      <!-- Sustain -->
+      <div class="control-group">
+        <label>Sustain</label>
+        <div class="sustain-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="sustain-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">Off</span>
+        </div>
+      </div>
+
+      <!-- Octave -->
+      <div class="control-group">
+        <label>Octave</label>
+        <div class="octave-display">
+          <button class="octave-btn" id="octave-down" aria-label="Lower octave">−</button>
+          <span class="octave-value" id="octave-value">3</span>
+          <button class="octave-btn" id="octave-up" aria-label="Raise octave">+</button>
+        </div>
+      </div>
+
+      <!-- Stiffness (Drum-only, hidden by default) -->
+      <div class="control-group" id="stiffness-group" style="display:none">
+        <label for="stiffness-slider">Stiffness <span id="stiffness-value">50</span></label>
+        <input type="range" id="stiffness-slider" class="volume-slider stiffness-slider" min="0" max="100" value="50" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== KEYBOARD (melodic instruments) ===== -->
+  <section class="glass-panel keyboard-wrapper theme-piano" id="keyboard-section" aria-label="Musical keyboard">
+    <div class="instrument-indicator" id="instrument-indicator">
+      <span class="indicator-emoji">🎹</span>
+      <span class="indicator-name">Piano</span>
+    </div>
+    <div class="keyboard" id="keyboard">
+      <!-- Keys are generated dynamically by app.js -->
+    </div>
+  </section>
+
+  <!-- ===== DRUM PADS (drum mode) ===== -->
+  <section class="glass-panel drum-wrapper" id="drum-section" style="display:none" aria-label="Drum pads">
+    <div class="drum-pads" id="drum-pads">
+      <div class="drum-pad" data-type="kick">
+        <span class="pad-label">Kick</span>
+        <span class="pad-hint">D</span>
+      </div>
+      <div class="drum-pad" data-type="snare">
+        <span class="pad-label">Snare</span>
+        <span class="pad-hint">F</span>
+      </div>
+      <div class="drum-pad" data-type="tom">
+        <span class="pad-label">Tom</span>
+        <span class="pad-hint">G</span>
+      </div>
+      <div class="drum-pad" data-type="hihat">
+        <span class="pad-label">Hi-Hat</span>
+        <span class="pad-hint">H</span>
+      </div>
+      <div class="drum-pad" data-type="clap">
+        <span class="pad-label">Clap</span>
+        <span class="pad-hint">J</span>
+      </div>
+      <div class="drum-pad" data-type="flapbox">
+        <span class="pad-label">Flap Box</span>
+        <span class="pad-hint">K</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="app-footer">
+    Built with Tone.js · No audio files used · Just pure synthesis ✨
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Tone.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/tone@14/build/Tone.js"></script>
+  <!-- App logic -->
+  <script src="app.js"></script>
+</body>
+</html>
